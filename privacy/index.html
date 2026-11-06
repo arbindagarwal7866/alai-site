@@ -20,11 +20,11 @@
 
 <main class="doc">
   <h1>Privacy policy</h1>
-  <p class="meta">Last updated 30 October 2026 · Contact <a href="mailto:alai.app.team@gmail.com">alai.app.team@gmail.com</a></p>
+  <p class="meta">Last updated 6 November 2026 · Contact <a href="mailto:alai.app.team@gmail.com">alai.app.team@gmail.com</a></p>
   <p>Alai is a student-made app for VIT students (Vellore and Bhopal). It is not affiliated with, endorsed by or run by VIT.</p>
 
   <div class="card">
-    <strong>The short version.</strong> Alai reads your VTOP data only when you sync (part of it right after, in the background), and keeps your attendance, marks, timetable and notes on your phone. Only if you turn on sharing with classmates does Alai use a small server, for your VIT Google sign-in and the deadlines you choose to share with your class. No ads, no analytics, no trackers.
+    <strong>The short version.</strong> Alai reads your VTOP data only when you sync (part of it right after, in the background), and keeps your attendance, marks, timetable and notes on your phone. Only if you sign in with your VIT Google account does Alai use a small server: for sharing deadlines with your class, faculty ratings, and Ask Alai, whose answers are written by Google's Gemini. No ads, no analytics, no trackers.
   </div>
 
   <h2>What Alai reads, and when</h2>
@@ -51,13 +51,23 @@
   <p><strong>Only if you turn on sharing</strong> (Settings → Classmates, off until you sign in), Alai's server (hosted on Supabase) keeps:</p>
   <ul>
     <li>your VIT Google account's email address and name, and an account ID, so you can sign in. Only vitstudent.ac.in and vitbhopal.ac.in accounts are accepted</li>
-    <li>a scrambled key for your VTOP account (not your register number), so one Google account matches one VTOP account</li>
+    <li>a key for your VTOP account made from your register number (not the number itself), so one Google account matches one VTOP account. The key is not secret: someone who knows your register number could work it out. If someone else has linked your VTOP account, mail us from your VIT email and we'll remove their link</li>
     <li>the IDs of your class sections, so you see only your own classes' shared deadlines, and those of your past semesters' classes, so you can rate only faculty who taught you</li>
     <li>deadlines you choose to share with your class, and reports you make about shared deadlines. Your classmates in that class see the deadline, not your name or email</li>
     <li>club and chapter events from the VTOP home page, which are not about you</li>
-    <li>ratings you give the faculty of your own classes (1 to 10 for teaching, marking and strictness, and two yes/no answers; no comments). Other students see only a faculty's averages, once 3 students have rated them, never who rated</li>
+    <li>ratings you give the faculty of your own classes (1 to 5 for teaching, marking and strictness, and two yes/no answers; no comments). Other students see only a faculty's averages, once 3 students have rated them, never who rated</li>
   </ul>
-  <p>Your attendance, marks, timetable, grades, notes, photos and VTOP password are never sent to the server.</p>
+  <p>Your attendance, marks, timetable, grades, notes, photos and VTOP password are never stored on the server.</p>
+
+  <h2 id="ai">Ask Alai (the AI chat)</h2>
+  <p>Ask Alai is optional. It needs your VIT Google sign-in and asks you to agree before your first question. When you ask something:</p>
+  <ul>
+    <li>your question, the chat so far, and what Alai looks up on your phone to answer it (for example attendance, timetable, deadlines, marks, grades, syllabus, your notes, earlier chats, what you asked it to remember, and your teachers' and proctor's contact details) are sent through Alai's server to <strong>Google's Gemini API</strong>, which writes the reply</li>
+    <li>your VTOP password, register number and name are never sent</li>
+    <li>Alai's server stores none of it: only how many questions you asked today, for the free daily limit</li>
+    <li>Alai uses Gemini's free version. Under Google's terms for it, Google may use what it receives to improve its products, and people at Google may read it. Don't type anything very private</li>
+    <li>your chats and memories are kept on your phone; delete them in the chat list and the Memory screen</li>
+  </ul>
   <p>Android's automatic cloud backup is turned off for Alai, so this data is not copied to Google Drive either.</p>
 
   <h2>What leaves your phone</h2>
@@ -65,7 +75,8 @@
     <table>
       <tr><th>Where it goes</th><th>What is sent</th><th>Why</th></tr>
       <tr><td>Your campus's VTOP (vtop.vit.ac.in or vtop.vitbhopal.ac.in)</td><td>Ordinary page requests from your own logged-in session</td><td>To read your data when you sync</td></tr>
-      <tr><td>Alai's server (Supabase), only if you turn on sharing</td><td>Your VIT Google sign-in, class section IDs, the deadlines you share, campus events and your faculty ratings (see above)</td><td>To share deadlines with your class and faculty ratings with your campus</td></tr>
+      <tr><td>Alai's server (Supabase), only if you sign in</td><td>Your VIT Google sign-in, class section IDs, the deadlines you share, campus events, your faculty ratings, and your Ask Alai questions on their way to Gemini (see above)</td><td>To share deadlines with your class and faculty ratings with your campus, and to answer Ask Alai</td></tr>
+      <tr><td>Google's Gemini API, only when you use Ask Alai</td><td>Your question, the chat so far and what Alai looked up on your phone to answer it (see Ask Alai)</td><td>To write Ask Alai's reply</td></tr>
       <tr><td>Expo's update service (expo.dev)</td><td>The app's version, update channel and a random install number. Nothing about you or your VTOP data</td><td>To check for and download new versions of the app when it opens</td></tr>
     </table>
   </div>
@@ -75,7 +86,7 @@
   <ul class="never">
     <li>sends your VTOP password anywhere except VTOP's own login page, or reads your captcha</li>
     <li>changes anything on VTOP</li>
-    <li>uploads your attendance, marks, timetable, notes or photos anywhere</li>
+    <li>uploads your attendance, marks, timetable, notes or photos anywhere, except the parts Ask Alai looks up to answer a question you ask</li>
     <li>shows ads, or uses analytics or trackers</li>
     <li>reads your messages, mail, contacts or other apps</li>
   </ul>
@@ -91,7 +102,7 @@
   </ul>
 
   <h2 id="delete">Deleting your Alai account and data</h2>
-  <p><strong>Your account on Alai's server</strong> (only if you turned on sharing): in Alai, open Settings → Classmates → Delete my account. This deletes, right away and for good, your sign-in (email, name, account ID), your VTOP link key, your class section IDs, every deadline you shared, every report you made and every faculty rating you gave. Nothing is kept afterwards. If you can't open the app, mail <a href="mailto:alai.app.team@gmail.com">alai.app.team@gmail.com</a> from the same VIT email and we will delete it within 7 days.</p>
+  <p><strong>Your account on Alai's server</strong> (only if you turned on sharing): in Alai, open Settings → Classmates → Delete my account. This deletes, right away and for good, your sign-in (email, name, account ID), your VTOP link key, your class section IDs, every deadline you shared, every report you made, every faculty rating you gave and your Ask Alai question count. Nothing is kept afterwards. If you can't open the app, mail <a href="mailto:alai.app.team@gmail.com">alai.app.team@gmail.com</a> from the same VIT email and we will delete it within 7 days.</p>
   <p><strong>Everything on your phone:</strong> Settings → Your data → Delete all my data erases it, notes and files included. Uninstalling Alai does the same.</p>
 
   <h2>Children</h2>
@@ -105,7 +116,7 @@
 </main>
 
 <footer>
-  Alai is an independent student project, not affiliated with VIT. · <a href="/">getalai.in</a> · <a href="https://instagram.com/alai_app">@alai_app</a>
+  Alai is an independent student project, not affiliated with VIT. · <a href="/">getalai.in</a> · <a href="/terms/">Terms of use</a> · <a href="https://instagram.com/alai_app">@alai_app</a>
 </footer>
 </body>
 </html>
