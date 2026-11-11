@@ -20,7 +20,7 @@
 
 <main class="doc">
   <h1>Privacy policy</h1>
-  <p class="meta">Last updated 6 November 2026 · Contact <a href="mailto:alai.app.team@gmail.com">alai.app.team@gmail.com</a></p>
+  <p class="meta">Last updated 11 November 2026 · Contact <a href="mailto:alai.app.team@gmail.com">alai.app.team@gmail.com</a></p>
   <p>Alai is a student-made app for VIT students (Vellore and Bhopal). It is not affiliated with, endorsed by or run by VIT.</p>
 
   <div class="card">
@@ -59,10 +59,13 @@
   </ul>
   <p>Your attendance, marks, timetable, grades, notes, photos and VTOP password are never stored on the server.</p>
 
+  <h2 id="mail">VIT mail (optional, Alai 0.6.0 and later)</h2>
+  <p>On the Career tab you can link your VIT Gmail. You pick the account in Android's own Google sheet and allow <strong>read-only</strong> access; Alai never sees your Google password. Alai then reads the last 45 days of mail on your phone, keeps only placement and academic mails (encrypted, on the phone) and drops the rest. Nothing from your mail is sent to Alai's server. If you ask Ask Alai about your mails, the subject, summary or text of a kept mail goes to Gemini like any other answer (see below). Unlink on the Career tab to delete the kept mails; to take back Google's permission, remove Alai under your Google account's security settings.</p>
+
   <h2 id="ai">Ask Alai (the AI chat)</h2>
   <p>Ask Alai is optional. It needs your VIT Google sign-in and asks you to agree before your first question. When you ask something:</p>
   <ul>
-    <li>your question, the chat so far, and what Alai looks up on your phone to answer it (for example attendance, timetable, deadlines, marks, grades, syllabus, your notes, earlier chats, what you asked it to remember, and your teachers' and proctor's contact details) are sent through Alai's server to <strong>Google's Gemini API</strong>, which writes the reply</li>
+    <li>your question, the chat so far, and what Alai looks up on your phone to answer it (for example attendance, timetable, deadlines, marks, grades, syllabus, your notes, earlier chats, what you asked it to remember, your teachers' and proctor's contact details, and your kept VIT mails if you linked them) are sent through Alai's server to <strong>Google's Gemini API</strong>, which writes the reply</li>
     <li>your VTOP password, register number and name are never sent</li>
     <li>Alai's server stores none of it: only how many questions you asked today, for the free daily limit</li>
     <li>Alai uses Gemini's free version. Under Google's terms for it, Google may use what it receives to improve its products, and people at Google may read it. Don't type anything very private</li>
